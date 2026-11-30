@@ -15,7 +15,7 @@
 - Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään.
 - Käyttäjä pystyy lisäämään, muokkaamaan ja poistamaan reseptejä.
 - Käyttäjä näkee lisätyt reseptit ja pystyy etsimään niitä hakusanalla.
-- Sovelluksessa on käyttäjäsivut, jotka näyttävät käyttäjän reseptit ja niiden määrän.
+- Sovelluksessa on käyttäjäsivut, jotka näyttävät käyttäjän reseptit sekä tilastoja resepteistä ja arvioista.
 - Käyttäjä pystyy valitsemaan reseptille ruokalajin ja valmistusajan.
 - Käyttäjä pystyy antamaan toisen käyttäjän reseptille arvion (arvosana ja kommentti). Reseptin sivulla näkyvät arviot ja niiden keskiarvo.
 
