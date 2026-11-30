@@ -71,8 +71,11 @@ def show_user(user_id):
         abort(404)
     user_recipes = users.get_recipes(user_id)
     recipe_count = users.get_recipe_count(user_id)
+    given_count = users.get_given_review_count(user_id)
+    received = users.get_received_reviews(user_id)
     return render_template("show_user.html", user=user,
-                           recipes=user_recipes, recipe_count=recipe_count)
+                           recipes=user_recipes, recipe_count=recipe_count,
+                           given_count=given_count, received=received)
 
 @app.route("/recipe/<int:recipe_id>")
 def show_recipe(recipe_id):

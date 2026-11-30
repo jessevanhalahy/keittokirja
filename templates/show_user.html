@@ -4,9 +4,19 @@
 
 {% block content %}
 <h2>Käyttäjä {{ user.username }}</h2>
-<p>
-  Reseptejä yhteensä: {{ recipe_count }}
-</p>
+<h3>Tilastot</h3>
+<ul>
+  <li>Reseptejä: {{ recipe_count }}</li>
+  <li>Annettuja arvioita: {{ given_count }}</li>
+  {% if received.count %}
+  <li>
+    Reseptien saamat arviot: {{ received.count }},
+    keskiarvo {{ "%.1f" | format(received.average) }} / 5.0
+  </li>
+  {% else %}
+  <li>Reseptit eivät ole vielä saaneet arvioita</li>
+  {% endif %}
+</ul>
 <h3>Käyttäjän reseptit</h3>
 <ul>
   {% for recipe in recipes %}

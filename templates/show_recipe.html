@@ -27,7 +27,7 @@
 <h3>Arviot</h3>
 {% if reviews %}
 <p>
-  Keskiarvo: {{ "%.1f" | format(average_grade) }} / 5
+  Keskiarvo: {{ "%.1f" | format(average_grade) }} / 5.0
   ({{ reviews | length }} arviota)
 </p>
 {% for review in reviews %}
