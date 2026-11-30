@@ -85,9 +85,14 @@ def show_recipe(recipe_id):
     classes = recipes.get_classes(recipe_id)
     reviews = recipes.get_reviews(recipe_id)
     average_grade = recipes.get_average_grade(recipe_id)
+
+    reviewed = False
+    if "user_id" in session:
+        reviewed = recipes.has_reviewed(recipe_id, session["user_id"])
+
     return render_template("show_recipe.html", recipe=recipe,
                            classes=classes, reviews=reviews,
-                           average_grade=average_grade)
+                           average_grade=average_grade, reviewed=reviewed)
 
 @app.route("/new_recipe")
 def new_recipe():
@@ -208,6 +213,9 @@ def create_review():
         abort(404)
     if recipe["user_id"] == session["user_id"]:
         abort(403)
+    if recipes.has_reviewed(recipe_id, session["user_id"]):
+        flash("VIRHE: olet jo arvioinut tämän reseptin", "error")
+        return redirect("/recipe/" + str(recipe_id))        
 
     grade = request.form["grade"]
     if grade not in ["1", "2", "3", "4", "5"]:

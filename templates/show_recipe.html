@@ -42,17 +42,19 @@
 {% else %}
 <p>Reseptillä ei ole vielä arvioita.</p>
 {% endif %}
-{% if session.user_id and session.user_id != recipe.user_id %}
+{% if reviewed %}
+<p>Olet jo arvioinut tämän reseptin.</p>
+{% elif session.user_id and session.user_id != recipe.user_id %}
 <h3>Arvioi resepti</h3>
 <form action="/create_review" method="post">
   <p>
     Arvosana: <br />
     <select name="grade">
       <option value="5">5 – erinomainen</option>
-      <option value="4">4 – kiitettävä</option>
-      <option value="3">3 – hyvä</option>
-      <option value="2">2 – tyydyttävä</option>
-      <option value="1">1 – välttävä</option>
+      <option value="4">4 – hyvä</option>
+      <option value="3">3 – kohtalainen</option>
+      <option value="2">2 – välttävä</option>
+      <option value="1">1 – huono</option>
     </select>
   </p>
   <p>

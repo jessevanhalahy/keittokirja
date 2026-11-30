@@ -95,3 +95,7 @@ def get_reviews(recipe_id):
 def get_average_grade(recipe_id):
     sql = "SELECT AVG(grade) FROM reviews WHERE recipe_id = ?"
     return db.query(sql, [recipe_id])[0][0]
+
+def has_reviewed(recipe_id, user_id):
+    sql = "SELECT id FROM reviews WHERE recipe_id = ? AND user_id = ?"
+    return bool(db.query(sql, [recipe_id, user_id]))
