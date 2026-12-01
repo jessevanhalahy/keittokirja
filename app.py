@@ -38,16 +38,20 @@ def validate_recipe(title, ingredients, instructions):
     return errors
 
 def get_selected_classes(all_classes):
-    classes = []
+    valid_ids = []
+    for title in all_classes:
+        for class_id, value in all_classes[title]:
+            valid_ids.append(class_id)
+
+    class_ids = []
     for entry in request.form.getlist("classes"):
-        if entry:
-            class_title, class_value = entry.split(":")
-            if class_title not in all_classes:
-                abort(403)
-            if class_value not in all_classes[class_title]:
-                abort(403)
-            classes.append((class_title, class_value))
-    return classes
+        if not entry:
+            continue
+        if not entry.isdigit() or int(entry) not in valid_ids:
+            abort(403)
+        class_ids.append(int(entry))
+
+    return class_ids
 
 @app.route("/")
 def index():
@@ -98,7 +102,8 @@ def show_recipe(recipe_id):
 def new_recipe():
     require_login()
     classes = recipes.get_all_classes()
-    return render_template("new_recipe.html", classes=classes, filled={})
+    return render_template("new_recipe.html", classes=classes,
+                           filled={"classes": []})
 
 @app.route("/create_recipe", methods=["POST"])
 def create_recipe():
@@ -119,7 +124,7 @@ def create_recipe():
         filled = {"title": title,
                   "ingredients": ingredients,
                   "instructions": instructions,
-                  "classes": dict(classes)}
+                  "classes": classes}
         return render_template("new_recipe.html", classes=all_classes,
                                filled=filled)
 
@@ -140,9 +145,9 @@ def edit_recipe(recipe_id):
         abort(403)
 
     all_classes = recipes.get_all_classes()
-    selected = {}
+    selected = []
     for entry in recipes.get_classes(recipe_id):
-        selected[entry["title"]] = entry["value"]
+        selected.append(entry["id"])
 
     return render_template("edit_recipe.html", recipe=recipe,
                            classes=all_classes, selected=selected)
@@ -174,7 +179,7 @@ def update_recipe():
                   "ingredients": ingredients,
                   "instructions": instructions}
         return render_template("edit_recipe.html", recipe=filled,
-                               classes=all_classes, selected=dict(classes))
+                               classes=all_classes, selected=classes)
 
     recipes.update_recipe(recipe_id, title, ingredients, instructions,
                           classes)

@@ -14,11 +14,11 @@
     {{ title }}: <br />
     <select name="classes">
       <option value="">(valitse)</option>
-      {% for value in classes[title] %}
-      {% if filled.classes and filled.classes[title] == value %}
-      <option value="{{ title }}:{{ value }}" selected>{{ value }}</option>
+      {% for class_id, value in classes[title] %}
+      {% if class_id in filled.classes %}
+      <option value="{{ class_id }}" selected>{{ value }}</option>
       {% else %}
-      <option value="{{ title }}:{{ value }}">{{ value }}</option>
+      <option value="{{ class_id }}">{{ value }}</option>
       {% endif %}
       {% endfor %}
     </select>

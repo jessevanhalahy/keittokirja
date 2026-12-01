@@ -21,8 +21,7 @@ CREATE TABLE classes (
 CREATE TABLE recipe_classes (
     id INTEGER PRIMARY KEY,
     recipe_id INTEGER REFERENCES recipes,
-    title TEXT,
-    value TEXT
+    class_id INTEGER REFERENCES classes
 );
 
 CREATE TABLE reviews (
