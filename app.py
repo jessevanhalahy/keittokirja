@@ -38,18 +38,23 @@ def validate_recipe(title, ingredients, instructions):
     return errors
 
 def get_selected_classes(all_classes):
-    valid_ids = []
+    class_titles = {}
     for title in all_classes:
-        for class_id, value in all_classes[title]:
-            valid_ids.append(class_id)
+        for class_id, _ in all_classes[title]:
+            class_titles[class_id] = title
 
     class_ids = []
+    used_titles = []
     for entry in request.form.getlist("classes"):
         if not entry:
             continue
-        if not entry.isdigit() or int(entry) not in valid_ids:
+        if not entry.isdigit() or int(entry) not in class_titles:
             abort(403)
-        class_ids.append(int(entry))
+        class_id = int(entry)
+        if class_titles[class_id] in used_titles:
+            abort(403)
+        used_titles.append(class_titles[class_id])
+        class_ids.append(class_id)
 
     return class_ids
 
