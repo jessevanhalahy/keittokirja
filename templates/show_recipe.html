@@ -28,7 +28,7 @@
 {% if reviews %}
 <p>
   Keskiarvo: {{ "%.1f" | format(average_grade) }} / 5.0
-  ({{ reviews | length }} arviota)
+  ({{ reviews | length }} {% if reviews | length == 1 %}arvio{% else %}arviota{% endif %})
 </p>
 {% for review in reviews %}
 <div class="review">

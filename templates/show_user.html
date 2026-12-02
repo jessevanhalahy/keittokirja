@@ -23,4 +23,7 @@
   <li><a href="/recipe/{{ recipe.id }}">{{ recipe.title }}</a></li>
   {% endfor %}
 </ul>
+{% if not recipes %}
+<p>Käyttäjä ei ole vielä lisännyt reseptejä.</p>
+{% endif %}
 {% endblock %}

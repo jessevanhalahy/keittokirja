@@ -30,11 +30,11 @@ def show_lines(content):
 def validate_recipe(title, ingredients, instructions):
     errors = []
     if not title or len(title) > 100:
-        errors.append("VIRHE: reseptin nimen täytyy olla 1–100 merkkiä pitkä")
+        errors.append("VIRHE: Reseptin nimen täytyy olla 1–100 merkkiä pitkä")
     if not ingredients or len(ingredients) > 2000:
-        errors.append("VIRHE: lista aineksista täytyy olla 1–2000 merkkiä pitkä")
+        errors.append("VIRHE: Lista aineksista täytyy olla 1–2000 merkkiä pitkä")
     if not instructions or len(instructions) > 5000:
-        errors.append("VIRHE: valmistusohjeen täytyy olla 1–5000 merkkiä pitkä")
+        errors.append("VIRHE: Valmistusohjeen täytyy olla 1–5000 merkkiä pitkä")
     return errors
 
 def get_selected_classes(all_classes):
@@ -219,6 +219,7 @@ def remove_recipe(recipe_id):
         check_csrf()
         if "remove" in request.form:
             recipes.remove_recipe(recipe_id)
+            flash("Resepti poistettu")            
             return redirect("/")
         else:
             return redirect("/recipe/" + str(recipe_id))
@@ -235,7 +236,7 @@ def create_review():
     if recipe["user_id"] == session["user_id"]:
         abort(403)
     if recipes.has_reviewed(recipe_id, session["user_id"]):
-        flash("VIRHE: olet jo arvioinut tämän reseptin", "error")
+        flash("VIRHE: Olet jo arvioinut tämän reseptin", "error")
         return redirect("/recipe/" + str(recipe_id))        
 
     grade = request.form["grade"]
@@ -244,7 +245,7 @@ def create_review():
 
     comment = request.form["comment"].strip()
     if not comment or len(comment) > 1000:
-        flash("VIRHE: kommentin pitää olla 1–1000 merkkiä pitkä", "error")
+        flash("VIRHE: Kommentin täytyy olla 1–1000 merkkiä pitkä", "error")
         return redirect("/recipe/" + str(recipe_id))
 
     user_id = session["user_id"]
@@ -282,11 +283,11 @@ def create():
 
     errors = []
     if not username or len(username) > 20:
-        errors.append("VIRHE: tunnuksen täytyy olla 1–20 merkkiä pitkä")
+        errors.append("VIRHE: Tunnuksen täytyy olla 1–20 merkkiä pitkä")
     if not password1 or len(password1) > 100:
-        errors.append("VIRHE: salasanan täytyy olla 1–100 merkkiä pitkä")
+        errors.append("VIRHE: Salasanan täytyy olla 1–100 merkkiä pitkä")
     if password1 != password2:
-        errors.append("VIRHE: salasanat eivät ole samat")
+        errors.append("VIRHE: Salasanat eivät ole samat")
 
     if errors:
         for error in errors:
@@ -297,7 +298,7 @@ def create():
     try:
         users.create_user(username, password1)
     except sqlite3.IntegrityError:
-        flash("VIRHE: tunnus on jo varattu", "error")
+        flash("VIRHE: Tunnus on jo varattu", "error")
         filled = {"username": username}
         return render_template("register.html", filled=filled)
 
@@ -320,7 +321,7 @@ def login():
             session["csrf_token"] = secrets.token_hex(16)
             return redirect("/")
         else:
-            flash("VIRHE: väärä tunnus tai salasana", "error")
+            flash("VIRHE: Väärä tunnus tai salasana", "error")
             return redirect("/login")
 
 @app.route("/logout")
