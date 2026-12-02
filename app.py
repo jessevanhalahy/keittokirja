@@ -1,16 +1,16 @@
-import sqlite3
-import markupsafe
 import secrets
+import sqlite3
 
 from flask import Flask
 from flask import abort, flash, redirect, render_template, request, session
+import markupsafe
 
 import config
 import recipes
 import users
 
 app = Flask(__name__)
-app.secret_key = config.secret_key
+app.secret_key = config.SECRET_KEY
 def require_login():
     if "user_id" not in session:
         abort(403)
@@ -215,14 +215,13 @@ def remove_recipe(recipe_id):
     if request.method == "GET":
         return render_template("remove_recipe.html", recipe=recipe)
 
-    if request.method == "POST":
-        check_csrf()
-        if "remove" in request.form:
-            recipes.remove_recipe(recipe_id)
-            flash("Resepti poistettu")            
-            return redirect("/")
-        else:
-            return redirect("/recipe/" + str(recipe_id))
+    check_csrf()
+    if "remove" not in request.form:
+        return redirect("/recipe/" + str(recipe_id))
+
+    recipes.remove_recipe(recipe_id)
+    flash("Resepti poistettu")
+    return redirect("/")
 
 @app.route("/create_review", methods=["POST"])
 def create_review():
@@ -237,7 +236,7 @@ def create_review():
         abort(403)
     if recipes.has_reviewed(recipe_id, session["user_id"]):
         flash("VIRHE: Olet jo arvioinut tämän reseptin", "error")
-        return redirect("/recipe/" + str(recipe_id))        
+        return redirect("/recipe/" + str(recipe_id))
 
     grade = request.form["grade"]
     if grade not in ["1", "2", "3", "4", "5"]:
@@ -310,19 +309,18 @@ def login():
     if request.method == "GET":
         return render_template("login.html")
 
-    if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
+    username = request.form["username"]
+    password = request.form["password"]
 
-        user_id = users.check_login(username, password)
-        if user_id:
-            session["user_id"] = user_id
-            session["username"] = username
-            session["csrf_token"] = secrets.token_hex(16)
-            return redirect("/")
-        else:
-            flash("VIRHE: Väärä tunnus tai salasana", "error")
-            return redirect("/login")
+    user_id = users.check_login(username, password)
+    if not user_id:
+        flash("VIRHE: Väärä tunnus tai salasana", "error")
+        return redirect("/login")
+
+    session["user_id"] = user_id
+    session["username"] = username
+    session["csrf_token"] = secrets.token_hex(16)
+    return redirect("/")
 
 @app.route("/logout")
 def logout():
