@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ recipe_class.value }}{% endblock %}
+
+{% block content %}
+<h2>{{ recipe_class.title }}: {{ recipe_class.value }}</h2>
+{% if recipes %}
+<ul>
+  {% for recipe in recipes %}
+  <li><a href="/recipe/{{ recipe.id }}">{{ recipe.title }}</a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Tässä luokassa ei ole vielä reseptejä.</p>
+{% endif %}
+{% endblock %}

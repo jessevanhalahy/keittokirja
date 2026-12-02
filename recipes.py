@@ -113,3 +113,16 @@ def get_review(review_id):
 def remove_review(review_id):
     sql = "DELETE FROM reviews WHERE id = ?"
     db.execute(sql, [review_id])
+
+def get_class(class_id):
+    sql = "SELECT id, title, value FROM classes WHERE id = ?"
+    result = db.query(sql, [class_id])
+    return result[0] if result else None
+
+def get_recipes_by_class(class_id):
+    sql = """SELECT recipes.id, recipes.title
+             FROM recipes, recipe_classes
+             WHERE recipes.id = recipe_classes.recipe_id AND
+                   recipe_classes.class_id = ?
+             ORDER BY recipes.id DESC"""
+    return db.query(sql, [class_id])

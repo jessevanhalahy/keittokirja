@@ -16,7 +16,7 @@
 {% if classes %}
 <ul>
   {% for entry in classes %}
-  <li>{{ entry.title }}: {{ entry.value }}</li>
+  <li>{{ entry.title }}: <a href="/class/{{ entry.id }}">{{ entry.value }}</a></li>
   {% endfor %}
 </ul>
 {% endif %}

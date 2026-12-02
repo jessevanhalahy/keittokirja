@@ -86,6 +86,15 @@ def show_user(user_id):
                            recipes=user_recipes, recipe_count=recipe_count,
                            given_count=given_count, received=received)
 
+@app.route("/class/<int:class_id>")
+def show_class(class_id):
+    recipe_class = recipes.get_class(class_id)
+    if not recipe_class:
+        abort(404)
+    class_recipes = recipes.get_recipes_by_class(class_id)
+    return render_template("show_class.html", recipe_class=recipe_class,
+                           recipes=class_recipes)
+
 @app.route("/recipe/<int:recipe_id>")
 def show_recipe(recipe_id):
     recipe = recipes.get_recipe(recipe_id)
