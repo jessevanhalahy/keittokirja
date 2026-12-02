@@ -19,4 +19,13 @@
   {% endfor %}
 </ul>
 {% endif %}
+<h3>Selaa luokittain</h3>
+{% for title in classes %}
+<p>
+  {{ title }}:
+  {% for class_id, value in classes[title] %}
+  <a href="/class/{{ class_id }}">{{ value }}</a>{% if not loop.last %} |{% endif %}
+  {% endfor %}
+</p>
+{% endfor %}
 {% endblock %}

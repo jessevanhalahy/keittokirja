@@ -71,7 +71,9 @@ def find_recipe():
     else:
         query = ""
         results = []
-    return render_template("find_recipe.html", query=query, results=results)
+    all_classes = recipes.get_all_classes()
+    return render_template("find_recipe.html", query=query, results=results,
+                           classes=all_classes)
 
 @app.route("/user/<int:user_id>")
 def show_user(user_id):
