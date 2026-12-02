@@ -37,6 +37,13 @@
     {{ review.grade }} / 5
   </p>
   <p>{{ review.comment | show_lines }}</p>
+  {% if session.user_id == review.user_id %}
+  <form action="/remove_review" method="post">
+    <input type="hidden" name="review_id" value="{{ review.id }}" />
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+    <input type="submit" value="Poista arvio" />
+  </form>
+  {% endif %}
 </div>
 {% endfor %}
 {% else %}

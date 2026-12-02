@@ -86,7 +86,8 @@ def add_review(recipe_id, user_id, grade, comment):
     db.execute(sql, [recipe_id, user_id, grade, comment])
 
 def get_reviews(recipe_id):
-    sql = """SELECT reviews.grade,
+    sql = """SELECT reviews.id,
+                    reviews.grade,
                     reviews.comment,
                     users.id user_id,
                     users.username
@@ -103,3 +104,12 @@ def get_average_grade(recipe_id):
 def has_reviewed(recipe_id, user_id):
     sql = "SELECT id FROM reviews WHERE recipe_id = ? AND user_id = ?"
     return bool(db.query(sql, [recipe_id, user_id]))
+
+def get_review(review_id):
+    sql = "SELECT id, recipe_id, user_id FROM reviews WHERE id = ?"
+    result = db.query(sql, [review_id])
+    return result[0] if result else None
+
+def remove_review(review_id):
+    sql = "DELETE FROM reviews WHERE id = ?"
+    db.execute(sql, [review_id])
