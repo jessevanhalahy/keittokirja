@@ -5,21 +5,12 @@
 - Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään sovellukseen.
 - Käyttäjä pystyy lisäämään, muokkaamaan ja poistamaan reseptejä.
 - Käyttäjä näkee sovellukseen lisätyt reseptit.
-- Käyttäjä pystyy etsimään reseptejä hakusanalla.
-- Sovelluksessa on käyttäjäsivut, jotka näyttävät tilastoja ja käyttäjän lisäämät reseptit.
-- Käyttäjä pystyy valitsemaan reseptille yhden tai useamman luokittelun (ruokalaji ja valmistusaika).
-- Käyttäjä pystyy selaamaan saman luokan reseptejä klikkaamalla reseptin luokkaa.
-- Käyttäjä pystyy antamaan reseptille arvion (arvosana ja kommentti). Reseptin sivulla näkyy annetut arviot ja arvioiden keskiarvo.
-
-## Sovelluksen nykyinen tilanne
-
-- Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään.
-- Käyttäjä pystyy lisäämään, muokkaamaan ja poistamaan reseptejä.
-- Käyttäjä näkee lisätyt reseptit ja pystyy etsimään niitä hakusanalla.
+- Käyttäjä pystyy etsimään reseptejä hakusanalla reseptin nimestä tai aineksista.
 - Sovelluksessa on käyttäjäsivut, jotka näyttävät käyttäjän reseptit sekä tilastoja resepteistä ja arvioista.
-- Käyttäjä pystyy valitsemaan reseptille ruokalajin ja valmistusajan.
-- Käyttäjä pystyy selaamaan saman luokan reseptejä klikkaamalla reseptin luokkaa.
+- Käyttäjä pystyy valitsemaan reseptille luokittelut (ateria, ruokalaji ja valmistusaika).
+- Käyttäjä pystyy selaamaan saman luokan reseptejä hakusivulla tai reseptin luokkaa klikkaamalla.
 - Käyttäjä pystyy antamaan toisen käyttäjän reseptille arvion (arvosana ja kommentti). Reseptin sivulla näkyvät arviot ja niiden keskiarvo.
+- Käyttäjä voi antaa samalle reseptille yhden arvion ja poistaa oman arvionsa.
 
 ## Sovelluksen asennus
 
@@ -36,7 +27,7 @@ Asenna `flask`-kirjasto:
 $ pip install flask
 ```
 
-Luo tietokannan taulut:
+Luo tietokannan taulut ja lisää alkutiedot:
 
 ```
 $ sqlite3 database.db < schema.sql
@@ -48,4 +39,5 @@ Käynnistä sovellus:
 ```
 $ flask run
 ```
-Sovellus avautuu selaimessa osoitteessa http://127.0.0.1:5000
+
+Sovellus avautuu selaimessa osoitteessa http://127.0.0.1:5000.
