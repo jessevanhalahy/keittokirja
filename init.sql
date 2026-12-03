@@ -1,8 +1,11 @@
-INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Alkuruoka');
-INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Pääruoka');
-INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Jälkiruoka');
+INSERT INTO classes (title, value) VALUES ('Ateria', 'Alkuruoka');
+INSERT INTO classes (title, value) VALUES ('Ateria', 'Pääruoka');
+INSERT INTO classes (title, value) VALUES ('Ateria', 'Jälkiruoka');
+INSERT INTO classes (title, value) VALUES ('Ateria', 'Välipala');
+
 INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Keitto');
 INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Salaatti');
+INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Pata tai vuoka');
 INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Leivonnainen');
 INSERT INTO classes (title, value) VALUES ('Ruokalaji', 'Juoma');
 
