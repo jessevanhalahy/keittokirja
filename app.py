@@ -7,6 +7,7 @@ import markupsafe
 
 import config
 import recipes
+import reviews
 import users
 
 app = Flask(__name__)
@@ -103,15 +104,15 @@ def show_recipe(recipe_id):
     if not recipe:
         abort(404)
     classes = recipes.get_classes(recipe_id)
-    reviews = recipes.get_reviews(recipe_id)
-    average_grade = recipes.get_average_grade(recipe_id)
+    recipe_reviews = reviews.get_reviews(recipe_id)
+    average_grade = reviews.get_average_grade(recipe_id)
 
     reviewed = False
     if "user_id" in session:
-        reviewed = recipes.has_reviewed(recipe_id, session["user_id"])
+        reviewed = reviews.has_reviewed(recipe_id, session["user_id"])
 
     return render_template("show_recipe.html", recipe=recipe,
-                           classes=classes, reviews=reviews,
+                           classes=classes, reviews=recipe_reviews,
                            average_grade=average_grade, reviewed=reviewed)
 
 @app.route("/new_recipe")
@@ -234,7 +235,7 @@ def create_review():
         abort(404)
     if recipe["user_id"] == session["user_id"]:
         abort(403)
-    if recipes.has_reviewed(recipe_id, session["user_id"]):
+    if reviews.has_reviewed(recipe_id, session["user_id"]):
         flash("VIRHE: Olet jo arvioinut tämän reseptin", "error")
         return redirect("/recipe/" + str(recipe_id))
 
@@ -248,7 +249,7 @@ def create_review():
         return redirect("/recipe/" + str(recipe_id))
 
     user_id = session["user_id"]
-    recipes.add_review(recipe_id, user_id, int(grade), comment)
+    reviews.add_review(recipe_id, user_id, int(grade), comment)
 
     flash("Arvio lisätty")
     return redirect("/recipe/" + str(recipe_id))
@@ -259,13 +260,13 @@ def remove_review():
     check_csrf()
 
     review_id = request.form["review_id"]
-    review = recipes.get_review(review_id)
+    review = reviews.get_review(review_id)
     if not review:
         abort(404)
     if review["user_id"] != session["user_id"]:
         abort(403)
 
-    recipes.remove_review(review_id)
+    reviews.remove_review(review_id)
 
     flash("Arvio poistettu")
     return redirect("/recipe/" + str(review["recipe_id"]))
