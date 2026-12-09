@@ -254,20 +254,23 @@ def create_review():
     flash("Arvio lisätty")
     return redirect("/recipe/" + str(recipe_id))
 
-@app.route("/remove_review", methods=["POST"])
-def remove_review():
+@app.route("/remove_review/<int:review_id>", methods=["GET", "POST"])
+def remove_review(review_id):
     require_login()
-    check_csrf()
-
-    review_id = request.form["review_id"]
     review = reviews.get_review(review_id)
     if not review:
         abort(404)
     if review["user_id"] != session["user_id"]:
         abort(403)
 
-    reviews.remove_review(review_id)
+    if request.method == "GET":
+        return render_template("remove_review.html", review=review)
 
+    check_csrf()
+    if "remove" not in request.form:
+        return redirect("/recipe/" + str(review["recipe_id"]))
+
+    reviews.remove_review(review_id)
     flash("Arvio poistettu")
     return redirect("/recipe/" + str(review["recipe_id"]))
 

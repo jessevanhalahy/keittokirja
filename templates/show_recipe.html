@@ -38,11 +38,9 @@
   </p>
   <p>{{ review.comment | show_lines }}</p>
   {% if session.user_id == review.user_id %}
-  <form action="/remove_review" method="post">
-    <input type="hidden" name="review_id" value="{{ review.id }}" />
-    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
-    <input type="submit" value="Poista arvio" />
-  </form>
+  <p>
+    <a href="/remove_review/{{ review.id }}">Poista arvio</a>
+  </p>
   {% endif %}
 </div>
 {% endfor %}

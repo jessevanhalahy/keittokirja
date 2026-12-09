@@ -26,11 +26,12 @@ def has_reviewed(recipe_id, user_id):
     return bool(db.query(sql, [recipe_id, user_id]))
 
 def get_review(review_id):
-    sql = "SELECT id, recipe_id, user_id FROM reviews WHERE id = ?"
+    sql = """SELECT id, recipe_id, user_id, grade, comment
+             FROM reviews
+             WHERE id = ?"""
     result = db.query(sql, [review_id])
     return result[0] if result else None
 
 def remove_review(review_id):
     sql = "DELETE FROM reviews WHERE id = ?"
     db.execute(sql, [review_id])
-    

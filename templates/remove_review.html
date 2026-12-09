@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Arvion poisto{% endblock %}
+
+{% block content %}
+<h2>Arvion poisto</h2>
+<p>
+  Haluatko varmasti poistaa arviosi?
+</p>
+<div class="review">
+  <p>{{ review.grade }} / 5</p>
+  <p>{{ review.comment | show_lines }}</p>
+</div>
+<form action="/remove_review/{{ review.id }}" method="post">
+  <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+  <input type="submit" name="remove" value="Poista" />
+  <input type="submit" name="back" value="Takaisin" />
+</form>
+{% endblock %}
