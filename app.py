@@ -22,6 +22,19 @@ def check_csrf():
     if request.form["csrf_token"] != session["csrf_token"]:
         abort(403)
 
+@app.errorhandler(403)
+def forbidden(_error):
+    message = ("Sinulla ei ole oikeutta tähän toimintoon. "
+               "Jos et ole kirjautunut sisään, kirjaudu ensin.")
+    return render_template("error.html", title="Ei oikeutta",
+                           message=message), 403
+
+@app.errorhandler(404)
+def not_found(_error):
+    message = "Etsimääsi sivua ei löytynyt."
+    return render_template("error.html", title="Sivua ei löytynyt",
+                           message=message), 404
+
 @app.template_filter()
 def show_lines(content):
     content = str(markupsafe.escape(content))
